@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Passport Size Photo Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="psm-app-wrapper">
+    <!-- Blue Gradient Header -->
+    <div class="psm-header">
+      <div class="psm-header-icon">📷</div>
+      <h2>Passport Size Photo Maker</h2>
+      <p>Create print-ready passport photos right in your browser</p>
+    </div>
+
+    <!-- 4 Tabs Header -->
+    <div class="psm-tabs">
+      <button type="button" class="psm-tab-btn active" data-tab="0">1. Page<span>Paper Size</span></button>
+      <button type="button" class="psm-tab-btn" data-tab="1">2. Photo<span>Size & Crop</span></button>
+      <button type="button" class="psm-tab-btn" data-tab="2">3. Layout<span>Adjust & Grid</span></button>
+      <button type="button" class="psm-tab-btn" data-tab="3">4. Save<span>Download</span></button>
+    </div>
+
+    <div class="psm-body">
+      <!-- BOX 1: PAGE SELECT -->
+      <div class="psm-panel active" id="psm-panel-0">
+        <div class="psm-row">
+          <label for="psm-page-preset">Page Select</label>
+          <div class="psm-control">
+            <select id="psm-page-preset" class="psm-select">
+              <option value="A4">A4 (210 x 297 mm)</option>
+              <option value="4x6">4R / 4x6 inch (101.6 x 152.4 mm)</option>
+              <option value="5x7">5R / 5x7 inch (127 x 177.8 mm)</option>
+              <option value="Letter">Letter (215.9 x 279.4 mm)</option>
+              <option value="Single">Single Photo Only (No Sheet)</option>
+              <option value="Custom">Custom Page Size</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="psm-row psm-unit-row">
+          <label for="psm-page-unit">Manual Entry Unit</label>
+          <div class="psm-control">
+            <div class="psm-unit-toggle">
+              <span>mm</span>
+              <label class="psm-switch">
+                <input type="checkbox" id="psm-page-unit" />
+                <span class="psm-slider"></span>
+              </label>
+              <span>inch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label id="psm-lbl-ph" for="psm-page-h">Height (mm)</label>
+          <div class="psm-control">
+            <input type="number" step="0.1" id="psm-page-h" class="psm-input" value="297" />
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label id="psm-lbl-pw" for="psm-page-w">Width (mm)</label>
+          <div class="psm-control">
+            <input type="number" step="0.1" id="psm-page-w" class="psm-input" value="210" />
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-page-orient">Orientation</label>
+          <div class="psm-control">
+            <select id="psm-page-orient" class="psm-select">
+              <option value="portrait">Portrait (Vertical)</option>
+              <option value="landscape">Landscape (Horizontal)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label id="psm-lbl-pm" for="psm-page-margin">Page Margin (mm)</label>
+          <div class="psm-control">
+            <input type="number" step="0.5" id="psm-page-margin" class="psm-input" value="5" />
+          </div>
+        </div>
+
+        <div class="psm-footer-nav">
+          <button type="button" class="psm-btn psm-btn-next psm-btn-full" data-goto-tab="1">Next: Photo Settings →</button>
+        </div>
+      </div>
+
+      <!-- BOX 2: PHOTO SETTINGS & MANUAL SETTINGS -->
+      <div class="psm-panel" id="psm-panel-1">
+        <div class="psm-upload-box">
+          <input type="file" id="psm-file-input" accept="image/*" />
+          <p class="psm-upload-note">Upload JPG, PNG, or WEBP photo (100% Private - runs in your browser)</p>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-photo-preset">Passport Standard</label>
+          <div class="psm-control">
+            <select id="psm-photo-preset" class="psm-select">
+              <option value="35x45">India / UK / Europe (35 x 45 mm)</option>
+              <option value="50.8x50.8">USA / India OCI (2 x 2 inch / 51x51 mm)</option>
+              <option value="35x35">Stamp / PAN Size (35 x 35 mm)</option>
+              <option value="33x48">China Visa (33 x 48 mm)</option>
+              <option value="25x35">Mini Stamp (25 x 35 mm)</option>
+              <option value="Custom">Custom Photo Size</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="psm-row psm-unit-row">
+          <label for="psm-photo-unit">Manual Photo Unit</label>
+          <div class="psm-control">
+            <div class="psm-unit-toggle">
+              <span>mm</span>
+              <label class="psm-switch">
+                <input type="checkbox" id="psm-photo-unit" />
+                <span class="psm-slider"></span>
+              </label>
+              <span>inch</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label id="psm-lbl-ih" for="psm-photo-h">Photo Height (mm)</label>
+          <div class="psm-control">
+            <input type="number" step="0.1" id="psm-photo-h" class="psm-input" value="45" />
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label id="psm-lbl-iw" for="psm-photo-w">Photo Width (mm)</label>
+          <div class="psm-control">
+            <input type="number" step="0.1" id="psm-photo-w" class="psm-input" value="35" />
+          </div>
+        </div>
+
+        <div class="psm-crop-stage">
+          <canvas id="psm-crop-canvas" width="220" height="280"></canvas>
+          <small class="psm-crop-hint">Drag photo inside box to align face</small>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-zoom">Zoom</label>
+          <div class="psm-control">
+            <input type="range" id="psm-zoom" class="psm-range" min="0.3" max="3" step="0.05" value="1" />
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-rotate">Rotate</label>
+          <div class="psm-control">
+            <input type="range" id="psm-rotate" class="psm-range" min="-45" max="45" step="1" value="0" />
+          </div>
+        </div>
+
+        <div class="psm-footer-nav">
+          <button type="button" class="psm-btn psm-btn-prev" data-goto-tab="0">← Page Select</button>
+          <button type="button" class="psm-btn psm-btn-next" data-goto-tab="2">Next: Edit & Layout →</button>
+        </div>
+      </div>
+
+      <!-- BOX 3: EDIT & SHEET LAYOUT -->
+      <div class="psm-panel" id="psm-panel-2">
+        <div class="psm-row">
+          <label for="psm-bright">Brightness</label>
+          <div class="psm-control">
+            <input type="range" id="psm-bright" class="psm-range" min="50" max="150" value="100" />
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-contrast">Contrast</label>
+          <div class="psm-control">
+            <input type="range" id="psm-contrast" class="psm-range" min="50" max="150" value="100" />
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-bg-color">Background Fill</label>
+          <div class="psm-control psm-color-row">
+            <input type="color" id="psm-bg-color" value="#ffffff" />
+            <small class="psm-color-hint">(Fills transparent PNGs)</small>
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-copy-mode">Photo Copies</label>
+          <div class="psm-control">
+            <select id="psm-copy-mode" class="psm-select">
+              <option value="auto">Auto-Fit Maximum on Page</option>
+              <option value="2">2 Copies</option>
+              <option value="4">4 Copies</option>
+              <option value="6">6 Copies</option>
+              <option value="8">8 Copies</option>
+              <option value="12">12 Copies</option>
+              <option value="20">20 Copies</option>
+              <option value="30">30 Copies</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-gap">Photo Gap (mm)</label>
+          <div class="psm-control">
+            <input type="number" step="0.5" id="psm-gap" class="psm-input" value="3" />
+          </div>
+        </div>
+
+        <div class="psm-row">
+          <label for="psm-border">Cut Border</label>
+          <div class="psm-control">
+            <select id="psm-border" class="psm-select">
+              <option value="thin">Thin Light Gray Border</option>
+              <option value="black">Thin Black Border</option>
+              <option value="none">No Border</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="psm-footer-nav">
+          <button type="button" class="psm-btn psm-btn-prev" data-goto-tab="1">← Photo Settings</button>
+          <button type="button" class="psm-btn psm-btn-next" data-goto-tab="3">Next: Preview & Download →</button>
+        </div>
+      </div>
+
+      <!-- BOX 4: PREVIEW & DOWNLOAD -->
+      <div class="psm-panel" id="psm-panel-3">
+        <div id="psm-sheet-info" class="psm-info-box"></div>
+        <div class="psm-preview-box">
+          <canvas id="psm-sheet-canvas"></canvas>
+        </div>
+
+        <div class="psm-dl-group">
+          <button type="button" class="psm-btn psm-btn-success" id="psm-dl-png">Download PNG (300 DPI)</button>
+          <button type="button" class="psm-btn psm-btn-next" id="psm-dl-jpg">Download JPG</button>
+          <button type="button" class="psm-btn psm-btn-prev" id="psm-print-btn">Print Sheet</button>
+        </div>
+
+        <div class="psm-footer-nav">
+          <button type="button" class="psm-btn psm-btn-prev psm-btn-full" data-goto-tab="2">← Back to Edit & Layout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
